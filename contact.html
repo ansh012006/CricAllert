@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input, textarea {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: blue;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .response-message {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <form id="contactForm" onsubmit="return validateForm()">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required placeholder="Your name">
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required placeholder="Your email">
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" required placeholder="Your message"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div id="responseMessage" class="response-message"></div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      const responseMessage = document.getElementById("responseMessage");
+
+      // Check if all fields are filled out
+      if (!name || !email || !message) {
+        responseMessage.textContent = "Please fill out all fields!";
+        responseMessage.classList.add("error");
+        responseMessage.classList.remove("success");
+        return false;
+      }
+
+      // Simple email validation
+      const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+      if (!emailPattern.test(email)) {
+        responseMessage.textContent = "Please enter a valid email address!";
+        responseMessage.classList.add("error");
+        responseMessage.classList.remove("success");
+        return false;
+      }
+
+      // If validation passes, simulate form submission
+      responseMessage.textContent = "Thank you for contacting us!";
+      responseMessage.classList.add("success");
+      responseMessage.classList.remove("error");
+      
+      // Reset form
+      document.getElementById("contactForm").reset();
+      return false; // Prevent page reload
+    }
+  </script>
+</body>
+</html>

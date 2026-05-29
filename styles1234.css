@@ -1,0 +1,253 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid #0056b3;
+  position: relative; /* Added relative positioning for the login button */
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+header p {
+  font-size: 1.2rem;
+  margin-top: 8px;
+  font-weight: 300;
+}
+
+/* Ribbon Styles */
+.ribbon {
+  background-color: #333;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.ribbon nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ribbon nav ul li {
+  display: inline-block;
+  margin: 0 20px;
+}
+
+.ribbon nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: background-color 0.3s ease;
+}
+
+.ribbon nav ul li a:hover {
+  background-color: #007bff;
+  border-radius: 5px;
+}
+
+/* Add specific style for the Feedback button if needed */
+.ribbon nav ul li a[href="feedback.html"]:hover {
+  background-color: #e74c3c; /* Red color on hover */
+}
+
+/* Main Section Styles */
+main {
+  padding: 40px 20px;
+}
+
+section {
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+/* Section Titles */
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Match List */
+.match-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.match {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.match:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.match h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.match p {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.match .status {
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.match .score {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #16a085;
+}
+
+.match .teams {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Notification Badge */
+.match::after {
+  content: 'Live';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #ff4757;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 20px;
+  display: none;
+}
+
+.match.live::after {
+  display: inline-block;
+}
+
+/* Footer Styles */
+footer {
+  background-color: #007bff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+footer a {
+  color: #ffdd57;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .match-list {
+    padding: 0 10px;
+  }
+
+  .match {
+    padding: 15px;
+  }
+
+  .match h3 {
+    font-size: 1.2rem;
+  }
+
+  .match p {
+    font-size: 0.9rem;
+  }
+
+  footer {
+    font-size: 0.9rem;
+  }
+}
+
+/* Style for the Login Button */
+.login-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #ffdd57; /* Yellow color for the button */
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #f1c40f; /* Lighter yellow for hover effect */
+}
+
+#feedback-form-container {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height:

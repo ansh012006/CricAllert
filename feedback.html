@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Feedback - Live Cricket Scores</title>
+  <link rel="stylesheet" href="styles1234.css">  <!-- Link to your existing stylesheet -->
+  <style>
+    /* Feedback Page Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-bottom: 4px solid #0056b3;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    main {
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .feedback-section {
+      max-width: 600px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+    }
+
+    .feedback-section h2 {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    #feedback-text {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      resize: vertical;
+    }
+
+    #submit-feedback {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    #submit-feedback:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    footer a {
+      color: #ffdd57;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Media Queries for Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .feedback-section {
+        padding: 20px;
+      }
+
+      .feedback-section h2 {
+        font-size: 1.6rem;
+      }
+
+      #submit-feedback {
+        font-size: 1rem;
+        padding: 10px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏏 Feedback - Live Cricket Scores</h1>
+    <p>We value your feedback to improve the website!</p>
+  </header>
+
+  <main>
+    <section class="feedback-section">
+      <h2>Give Us Your Feedback</h2>
+      <form id="feedback-form">
+        <label for="feedback-text">Your Feedback:</label>
+        <textarea id="feedback-text" placeholder="Write your feedback here..." rows="6"></textarea>
+        <br>
+        <button type="submit" id="submit-feedback">Submit Feedback</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://www.cricapi.com" target="_blank" rel="noopener noreferrer">CricAPI</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('feedback-form').addEventListener('submit', function(event) {
+      event.preventDefault();  // Prevent form submission
+      const feedbackText = document.getElementById('feedback-text').value;
+
+      if (!feedbackText) {
+        alert("Please provide some feedback before submitting.");
+        return;
+      }
+
+      // Here you can send the feedback to your server or store it locally
+      console.log("Feedback Submitted:", feedbackText);
+
+      // Notify the user
+      alert("Thank you for your feedback!");
+      document.getElementById('feedback-text').value = '';  // Clear the textarea
+    });
+  </script>
+</body>
+</html>

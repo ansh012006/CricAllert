@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Live Cricket Scores</title>
+  <link rel="stylesheet" href="styles1234.css">
+  <link rel="icon" href="https://example.com/cricket-icon.png" type="image/png"> <!-- Add your favicon -->
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>🏏 Live Cricket Scores</h1>
+      <p>Stay updated with the latest cricket scores, live updates, and notifications!</p><br>
+      
+      <!-- Ribbon with navigation buttons placed just below the paragraph -->
+      <div class="ribbon">
+        <nav>
+          <ul>
+            <li><a href="#main">Main</a></li>
+            <li><a href="highlights.html">Highlights</a></li>
+            <li><a href="#player-info">Player Info</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="feedback.html">Feedback</a></li> <!-- New Feedback button -->
+          </ul>
+        </nav>
+      </div>
+    </div>
+    
+    <!-- Login Button -->
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+  
+  <main>
+    <section id="scores">
+      <!-- International Matches Section -->
+      <section class="international-section">
+        <h2>🌍 International Matches</h2>
+        <div class="match-list" id="international-matches">
+          <p class="loading">Loading International Matches...</p>
+        </div>
+      </section>
+
+      <!-- National Matches Section -->
+      <section class="national-section">
+        <h2>🏠 National Matches</h2>
+        <div class="match-list" id="national-matches">
+          <p class="loading">Loading National Matches...</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="feedback-form-container" class="feedback-form-container">
+    <div class="feedback-form">
+      <h4>Give Us Your Feedback</h4>
+      <textarea id="feedback-text" placeholder="Write your feedback here..." rows="4"></textarea>
+      <button id="submit-feedback" onclick="submitFeedback()">Submit</button>
+      <button id="close-feedback-form" onclick="closeFeedbackForm()">Close</button>
+    </div>
+  </div>
+  
+  <button id="feedback-btn" onclick="openFeedbackForm()">Give Feedback</button>
+
+  <footer>
+    <p>Powered by <a href="https://www.cricapi.com" target="_blank" rel="noopener noreferrer">CricAPI</a></p>
+  </footer>
+
+  <!-- Include the JavaScript -->
+  <script src="script1234.js"></script>
+
+</body>
+</html>
